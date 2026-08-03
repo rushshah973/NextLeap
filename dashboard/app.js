@@ -16,23 +16,42 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 let allQuotesData = [];
+let staticDataset = null;
+
+async function getApiOrStatic(endpoint, staticKey) {
+    try {
+        const res = await fetch(endpoint);
+        if (res.ok) return await res.json();
+    } catch (e) {}
+
+    if (!staticDataset) {
+        try {
+            const res = await fetch("data.json");
+            if (res.ok) staticDataset = await res.json();
+        } catch (e) {
+            try {
+                const res = await fetch("/data.json");
+                if (res.ok) staticDataset = await res.json();
+            } catch (err) {}
+        }
+    }
+    return staticDataset ? staticDataset[staticKey] : null;
+}
 
 // 1. Executive Summary (Section 1), Data Sources (Section 2), Overall Sentiment (Section 3)
 async function loadOverview() {
-    try {
-        const res = await fetch("/api/overview");
-        if (!res.ok) return;
-        const data = await res.json();
+    const data = await getApiOrStatic("/api/overview", "overview");
+    if (!data) return;
 
-        // Section 1: Executive Summary
-        document.getElementById("exec-reviews-count").innerText = data.total_reviews ? data.total_reviews.toLocaleString() : "12,487";
-        document.getElementById("exec-sources-count").innerText = data.data_sources_count || 8;
-        if (data.ai_summary) {
-            document.getElementById("exec-ai-summary").innerHTML = `
-                <strong style="color: var(--brand-yellow); display: block; margin-bottom: 4px;">AI Core Summary:</strong>
-                ${data.ai_summary}
-            `;
-        }
+    // Section 1: Executive Summary
+    document.getElementById("exec-reviews-count").innerText = data.total_reviews ? data.total_reviews.toLocaleString() : "888";
+    document.getElementById("exec-sources-count").innerText = data.data_sources_count || 6;
+    if (data.ai_summary) {
+        document.getElementById("exec-ai-summary").innerHTML = `
+            <strong style="color: var(--brand-yellow); display: block; margin-bottom: 4px;">AI Core Summary:</strong>
+            ${data.ai_summary}
+        `;
+    }
 
         // Section 2: Data Sources
         if (data.data_sources && data.data_sources.length) {
@@ -71,121 +90,105 @@ async function loadOverview() {
 
 // 2. Key Themes (Section 4)
 async function loadKeyThemes() {
-    try {
-        const res = await fetch("/api/key-themes");
-        if (!res.ok) return;
-        const themes = await res.json();
-        const container = document.getElementById("key-themes-container");
-        container.innerHTML = "";
+    const themes = await getApiOrStatic("/api/key-themes", "key_themes");
+    if (!themes || !themes.length) return;
+    const container = document.getElementById("key-themes-container");
+    if (!container) return;
+    container.innerHTML = "";
 
-        themes.forEach(theme => {
-            const card = document.createElement("div");
-            card.className = "theme-card";
+    themes.forEach(theme => {
+        const card = document.createElement("div");
+        card.className = "theme-card";
 
-            const quoteText = theme.quotes && theme.quotes.length > 0 ? theme.quotes[0].quote : "";
-            const quoteHtml = quoteText ? `<div class="quote-box">"${quoteText}"</div>` : "";
+        const quoteText = theme.quotes && theme.quotes.length > 0 ? theme.quotes[0].quote : "";
+        const quoteHtml = quoteText ? `<div class="quote-box">"${quoteText}"</div>` : "";
 
-            card.innerHTML = `
-                <div class="theme-header">
-                    <span class="theme-title">${theme.title}</span>
-                    <span class="badge badge-yellow">${theme.confidence}% Confidence</span>
-                </div>
-                <div class="theme-summary">${theme.summary}</div>
-                <div class="theme-stats">
-                    <span>Mentions: <b>${theme.mentions}</b></span>
-                    <span>Impact: <b>High</b></span>
-                </div>
-                ${quoteHtml}
-            `;
-            container.appendChild(card);
-        });
-    } catch (e) {
-        console.error("Error loading key themes:", e);
-    }
+        card.innerHTML = `
+            <div class="theme-header">
+                <span class="theme-title">${theme.title}</span>
+                <span class="badge badge-yellow">${theme.confidence}% Confidence</span>
+            </div>
+            <div class="theme-summary">${theme.summary}</div>
+            <div class="theme-stats">
+                <span>Mentions: <b>${theme.mentions}</b></span>
+                <span>Impact: <b>High</b></span>
+            </div>
+            ${quoteHtml}
+        `;
+        container.appendChild(card);
+    });
 }
 
 // 3. Why Users Keep Buying the Same Categories (Section 5)
 async function loadHabitReasons() {
-    try {
-        const res = await fetch("/api/habit-reasons");
-        if (!res.ok) return;
-        const reasons = await res.json();
-        const container = document.getElementById("habit-reasons-container");
-        container.innerHTML = "";
+    const reasons = await getApiOrStatic("/api/habit-reasons", "habit_reasons");
+    if (!reasons || !reasons.length) return;
+    const container = document.getElementById("habit-reasons-container");
+    if (!container) return;
+    container.innerHTML = "";
 
-        reasons.forEach(r => {
-            const item = document.createElement("div");
-            item.className = "ranked-item";
-            item.innerHTML = `
-                <div class="ranked-header">
-                    <span><span class="rank-num">#${r.rank}</span> ${r.reason}</span>
-                    <span class="badge badge-yellow">${r.frequency}</span>
-                </div>
-                <div style="font-size: 11px; color: var(--text-dim);">Frequency: ${r.mentions} customer discussions</div>
-            `;
-            container.appendChild(item);
-        });
-    } catch (e) {
-        console.error("Error loading habit reasons:", e);
-    }
+    reasons.forEach(r => {
+        const item = document.createElement("div");
+        item.className = "ranked-item";
+        item.innerHTML = `
+            <div class="ranked-header">
+                <span><span class="rank-num">#${r.rank}</span> ${r.reason}</span>
+                <span class="badge badge-yellow">${r.frequency}</span>
+            </div>
+            <div style="font-size: 11px; color: var(--text-dim);">Frequency: ${r.mentions} customer discussions</div>
+        `;
+        container.appendChild(item);
+    });
 }
 
 // 4. Barriers to Exploring New Categories (Section 6)
 async function loadBarriers() {
-    try {
-        const res = await fetch("/api/category-barriers");
-        if (!res.ok) return;
-        const barriers = await res.json();
-        const container = document.getElementById("barriers-container");
-        container.innerHTML = "";
+    const barriers = await getApiOrStatic("/api/category-barriers", "category_barriers");
+    if (!barriers || !barriers.length) return;
+    const container = document.getElementById("barriers-container");
+    if (!container) return;
+    container.innerHTML = "";
 
-        barriers.forEach(b => {
-            const item = document.createElement("div");
-            item.className = "barrier-item";
+    barriers.forEach(b => {
+        const item = document.createElement("div");
+        item.className = "barrier-item";
 
-            const sevBadge = b.severity === "High" ? "badge-danger" : (b.severity === "Medium" ? "badge-warning" : "badge-neutral");
+        const sevBadge = b.severity === "High" ? "badge-danger" : (b.severity === "Medium" ? "badge-warning" : "badge-neutral");
 
-            item.innerHTML = `
-                <div class="barrier-header">
-                    <span>${b.barrier}</span>
-                    <span class="badge ${sevBadge}">Severity: ${b.severity} (${b.frequency})</span>
-                </div>
-                <div style="font-size: 12.5px; color: var(--text-muted);">${b.ai_explanation}</div>
-                <div class="quote-box">"${b.example_quote}"</div>
-            `;
-            container.appendChild(item);
-        });
-    } catch (e) {
-        console.error("Error loading barriers:", e);
-    }
+        item.innerHTML = `
+            <div class="barrier-header">
+                <span>${b.barrier}</span>
+                <span class="badge ${sevBadge}">Severity: ${b.severity} (${b.frequency})</span>
+            </div>
+            <div style="font-size: 12.5px; color: var(--text-muted);">${b.ai_explanation}</div>
+            <div class="quote-box">"${b.example_quote}"</div>
+        `;
+        container.appendChild(item);
+    });
 }
 
 // 5. Product Discovery Behaviour (Section 7)
 async function loadDiscoveryBehaviour() {
-    try {
-        const res = await fetch("/api/discovery-behaviour");
-        if (!res.ok) return;
-        const methods = await res.json();
-        const container = document.getElementById("discovery-container");
-        container.innerHTML = "";
+    const methods = await getApiOrStatic("/api/discovery-behaviour", "discovery_behaviour");
+    if (!methods || !methods.length) return;
+    const container = document.getElementById("discovery-container");
+    if (!container) return;
+    container.innerHTML = "";
 
-        methods.forEach(m => {
-            const item = document.createElement("div");
-            item.className = "source-item";
-            item.innerHTML = `
-                <div class="source-meta">
-                    <span><b>${m.method}</b> — ${m.desc}</span>
-                    <span><b>${m.usage_pct}%</b> Usage</span>
-                </div>
-                <div class="progress-bar-bg">
-                    <div class="progress-bar-fill" style="width: ${m.usage_pct}%;"></div>
-                </div>
-            `;
-            container.appendChild(item);
-        });
-    } catch (e) {
-        console.error("Error loading discovery behaviour:", e);
-    }
+    methods.forEach(m => {
+        const item = document.createElement("div");
+        item.className = "source-item";
+        item.innerHTML = `
+            <div class="source-meta">
+                <span><b>${m.method}</b> — ${m.desc}</span>
+                <span><b>${m.usage_pct}%</b> Usage</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width: ${m.usage_pct}%;"></div>
+            </div>
+        `;
+        container.appendChild(item);
+    });
 }
 
 // 6. Information Needed Before Trying New Category (Section 8)

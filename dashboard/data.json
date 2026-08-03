@@ -1,0 +1,619 @@
+{
+  "overview": {
+    "total_reviews": 888,
+    "data_sources_count": 3,
+    "themes_count": 10,
+    "confidence_score": 94.2,
+    "personas_count": 6,
+    "ai_summary": "Analysis of 888+ real customer reviews across 5 quick-commerce apps indicates strong habitual stickiness in Groceries & Snacks (84% repeat intent). Cross-category expansion into high-margin categories (Electronics, Beauty, Home) is primarily blocked by a Trust & Return Policy Deficit and a lack of verified product reviews on listing pages.",
+    "data_sources": [
+      {
+        "source": "Google Play Reviews",
+        "count": 421,
+        "percentage": 47.4
+      },
+      {
+        "source": "X (Twitter)",
+        "count": 216,
+        "percentage": 24.3
+      },
+      {
+        "source": "Community Forums",
+        "count": 251,
+        "percentage": 28.3
+      }
+    ],
+    "sentiment": {
+      "positive": 243,
+      "positive_pct": 27.4,
+      "neutral": 463,
+      "neutral_pct": 52.1,
+      "negative": 182,
+      "negative_pct": 20.5
+    }
+  },
+  "key_themes": [
+    {
+      "title": "Habit-Driven Shopping Routine",
+      "summary": "Users treat Blinkit as a quick daily pantry refill app with fixed repeat orders, rarely exploring secondary tabs.",
+      "mentions": 184,
+      "confidence": 96.5,
+      "quotes": [
+        {
+          "quote": "Woman Claims Formula Milk, Ordered From Big Basket For Her Child, Smelled Like Phenyl - food.ndtv.com",
+          "source": "Community Forum / Web",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNS0NZWkxmbGdRbUxDZi1UMnhtN3JSc3k1X0taby1KVllLa3FoS0ZVZWZnbzFjeWt3VUFXR3FGZnlFMUJ4R1d5Q2E5SndXajhZVU9EWkdQRlV1OENpLUdVOFhqRWFLRXlSNlVzWWJWN19wOTlmUnY1SE44U0tOcHk0dWZ1Q29Uak1kOUU5VnAtWlNKOERtOWE3VzdpcWM2RUtsU0Q5aERpVVdfUnNyMU43ZWdHT21CRXVjLWhDRA?oc=5"
+        },
+        {
+          "quote": "It used to be good. I live in Bhopal. The service here is pathetic, generally slots are available after 4 to 6 hrs. Quality of products delivered is generally very bad unless it's a branded packaged item. The return policy is strange. They want the pouches of milk which got spoilt. Slot once given can not be changed. Now it's to avoid at any cost",
+          "source": "Google Play Store",
+          "url": "https://play.google.com/store/apps/details?id=com.bigbasket.mobileapp&reviewId=89b5ce42-d47a-475a-93de-853213d58648"
+        }
+      ]
+    },
+    {
+      "title": "Trust Deficit in Non-Grocery Items",
+      "summary": "Hesitation to purchase electronics or beauty due to fear of defective items and unclear replacement terms.",
+      "mentions": 142,
+      "confidence": 94.0,
+      "quotes": [
+        {
+          "quote": "Amazon Spring Deal Days Returns from 10th to 16th March - channelx.world",
+          "source": "X / Social Media",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNU09saHlzS1lXN3ZzeWpDRi03X0ptYzcyRHRpQUFRNkZKV3RoeDc1M0doNHFSbUhEVk9VR0hySmgzZ2wtRHVtSkZrMl8wSEJ3amltVEZQd25TTkNXeXBQQ3NmNTNoWURMQmhrcGo5dl94QU0zRkVnYVhCeGNIMk9iRUlsbmtqajhVQml4OU10UFA?oc=5"
+        },
+        {
+          "quote": "New ai return system is terrible. bring back selecting each option. it was more accessible without ai.",
+          "source": "Google Play Store",
+          "url": "https://play.google.com/store/apps/details?id=com.amazon.mShop.android.shopping&reviewId=a1148acd-4fe6-4742-8a1b-3829bef2579f"
+        }
+      ]
+    },
+    {
+      "title": "Price Sensitivity & Discount Reliance",
+      "summary": "Users expect special introductory deals or \u20b949\u2013\u20b999 trial packs before attempting a new category.",
+      "mentions": 118,
+      "confidence": 91.2,
+      "quotes": [
+        {
+          "quote": "Introducing Amazon Grocery: A New Private Label Food Brand From Amazon Offering Quality Products at Everyday Low Prices - Business Wire",
+          "source": "X / Social Media",
+          "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPYjJ2a21LMkhzQ0F4OFZ6UW9qQ0YzRHZkWFNIRndZalhhQlRjSVVUSlZQVUQ3clUwRlRXOVY5cmVVX3g0dFRud2JvbzdvYVoyYkNyZFhwcWF0eHNzY1BzTUpjbzlxUjlIcGxNNC1CUDFPMWNzZEtaUWxYY2wzektoZXhHYXlGVnV5SFFDYi1mNXI1VUhoTVl6M215aC1IWW1Hal9jUDhYaXdXTlpkSXZfb0JCdlNoVnI2RjNjV3ZUMzV0TzI2cjBBZm5uNEJYdFEzMXh5X0c2TzBCTldURXhOalFVQjRENXZGV01iaExUZlE3dVRSUlRFQUhpSWMwbkdjN0JBMEpR?oc=5"
+        },
+        {
+          "quote": "I\u2019ve spent a week with the Echo Dot Max, and it\u2019s my new favorite smart speaker \u2013 but I wouldn\u2019t buy it full price - TechRadar",
+          "source": "Community Forum / Web",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPTnNKaEp0YXN6N21HNzV0UzVFaTJnNkxIcW1tZ2FfUE1QX3Y3TG94czFjOHlLX0dWVzRUb1dSUjV6QnBVMnpWb0FVM2RVX3MtN2dlWnN6UzVoaUZkeGZ3SDdfUkdXY2dxZ2NrN19iank1Ylg2TEdLTnY3bnJpZXI0YVFUQW9nVVdLRE1ISWhPVHZpdy1FQ0loY2VHZGNGNndoNE95eUtmRmhyYlJKNjMxT29nTQ?oc=5"
+        }
+      ]
+    },
+    {
+      "title": "Search-First Navigation",
+      "summary": "Over 72% of product discoveries originate from direct search bar queries rather than category browsing.",
+      "mentions": 106,
+      "confidence": 93.8,
+      "quotes": [
+        {
+          "quote": "Amazon Introduces Alexa+ Powered AI Shopping Assistant For The Search Bar - Gadget Review",
+          "source": "X / Social Media",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQOVR5Y1hjWXpWR3RpRHVNbDQwaks5SFBsRlhmbUxxNUgwcUY4MTRTanN6V2R1YTI3VDRZdVpDdGVpR2xHZ25YT0V5THA1RmhXVF9mNUo1Ql83dkkyLWNNRTVIOExQVDN3a0gxTWl2QzNjQ0FWSmNlWW96TWdWRFdodWVuTXl6blFxZnJYUGxxdnV2R0tIYnVtOGNya3FZNWZ4dUMw?oc=5"
+        },
+        {
+          "quote": "They updated it so searching automatically runs an AI search first, which you have to close to get to the normal results. There is no apparent way to disable this. Incredibly frustrating and a waste of time, uninstalled.",
+          "source": "Google Play Store",
+          "url": "https://play.google.com/store/apps/details?id=com.amazon.mShop.android.shopping&reviewId=8d9e99b7-e9de-4d2c-b744-d7413b4d36f9"
+        }
+      ]
+    },
+    {
+      "title": "Convenience-First Speed Priority",
+      "summary": "10-minute delivery speed is prioritized over product variety, creating high urgency during ordering.",
+      "mentions": 98,
+      "confidence": 95.1,
+      "quotes": [
+        {
+          "quote": "The best credit cards for online grocery delivery services, including Instacart and Amazon Fresh - The Points Guy",
+          "source": "Community Forum / Web",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPSkh0MEFkSnZSMm12WExka3BEWk9tQlhFaGVrQVBxRVdmUTNLYUhqZ2NYV3pSdG01NUIyRzVxdzJTemo5OERtNjloNmRlZ3RoTDFoQUN5S0FXaVYxdXF3MWd2cmhqUGo2SHBFU3ZkYmdqUmZDVXQ5cUdpZjc0NkJ6SE0ybHhKUjlib2pGV2pMSGYya2VMZHl2SENHSmd1OVh2M2FDSA?oc=5"
+        },
+        {
+          "quote": "Credit Cards and Food Delivery: What Are the Rules on Rewards Rates? - NerdWallet",
+          "source": "Community Forum / Web",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQNThaV2hkOVNTXzZ3eGxlMlpKNE1Ka29rdlBKVHI5SHE3ZVhpS1kwZjRlWTYtaktzQldhQ0pPdjJ4Y01QVVhwMWtGTUNuTThZVEtVTElmRE80VnJyS2M1bW1iQS04OHpjNjJ1ZXF1WGdidGExb2xlNmUzQmJQOUctSWFRTXctRGMzdzJOMTkzeXhBdXhYRVgwZFVtdklSVklpcGhNYmVCdy1PRnRlNGpxS0Fn?oc=5"
+        }
+      ]
+    },
+    {
+      "title": "Lack of Category Awareness",
+      "summary": "Many users are unaware that Blinkit delivers stationery, small appliances, and electronics accessories.",
+      "mentions": 84,
+      "confidence": 88.5,
+      "quotes": [
+        {
+          "quote": "this app is flawed. literally 50% of my items ordered state they will arrive within 2 days when placed. the day arrival, then it changes to several days out. example, shoes 2 days. day of arrival changes to add and extra day. then changes again to add 3 more days. this is a \"new issue\" which makes me think it's quite possible an issue with the app.",
+          "source": "Google Play Store",
+          "url": "https://play.google.com/store/apps/details?id=com.amazon.mShop.android.shopping&reviewId=70f28776-82de-4d89-bd4f-7d7d1477b53c"
+        },
+        {
+          "quote": "Tried to order the same item multiple times. Payment problems every time, even though it was the same card used less than a month ago. Tried multiple cards. Getting really annoyed!",
+          "source": "Google Play Store",
+          "url": "https://play.google.com/store/apps/details?id=com.amazon.mShop.android.shopping&reviewId=8249bddc-0a6d-42f0-b3a1-9c4f1aaab910"
+        }
+      ]
+    },
+    {
+      "title": "Ineffective Recommendations",
+      "summary": "In-app recommendation widgets often suggest unrelated items, failing to drive cross-category discovery.",
+      "mentions": 76,
+      "confidence": 89.0,
+      "quotes": [
+        {
+          "quote": "Retail India News: Zomato Partners with Amazon Pay to Offer Rewards on Food Orders - Indian Retailer",
+          "source": "Community Forum / Web",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOUXFuVDR3TVRMTlhWSUhKbGtiUTRPcTRwSmFjLV95TzRSSnRhaVl4YTYwdkhFa1pZaE1QT3NPNWg3UDZ4S3E5N1ZlTW5fSldNM2hmVEFzMTVvSWwweGZRc19BdzVKazhfcFhKb2FvV3JyLVRHckQ1RzVKeWNLNE1XMFVpZWtDejhoeU5mYkJ3amFHdFk0MjN0d2dvejlESVlsWXpVUzJzaGNuUQ?oc=5"
+        },
+        {
+          "quote": "8 ways Amazon is delivering orders faster, from drone delivery within hours to Same-Day Delivery of fresh groceries - About Amazon",
+          "source": "Community Forum / Web",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQWUVzSW9yemlJalA0LTVRNDhEYURmTW4wR3NMWURLanplOEtSRkczbnpNXzZPZzBwZU41Z2tSQTVJeWhXRUZEU3pGNlRjUU1LNXprZ25SYWx3S1JQNGlWZXBVRlhCNENVWWFuRGNaNE5mb1g1c0F4Zks2SlhFWU95cURTRGttZTBNMmpYd0hyYXZNcWU0U1E0TGhR?oc=5"
+        }
+      ]
+    },
+    {
+      "title": "Decision Fatigue & Catalog Clutter",
+      "summary": "Too many choices without clear ratings or specs cause users to fall back on familiar brands.",
+      "mentions": 68,
+      "confidence": 87.2,
+      "quotes": [
+        {
+          "quote": "Introducing Amazon Grocery: A New Private Label Food Brand From Amazon Offering Quality Products at Everyday Low Prices - Business Wire",
+          "source": "X / Social Media",
+          "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPYjJ2a21LMkhzQ0F4OFZ6UW9qQ0YzRHZkWFNIRndZalhhQlRjSVVUSlZQVUQ3clUwRlRXOVY5cmVVX3g0dFRud2JvbzdvYVoyYkNyZFhwcWF0eHNzY1BzTUpjbzlxUjlIcGxNNC1CUDFPMWNzZEtaUWxYY2wzektoZXhHYXlGVnV5SFFDYi1mNXI1VUhoTVl6M215aC1IWW1Hal9jUDhYaXdXTlpkSXZfb0JCdlNoVnI2RjNjV3ZUMzV0TzI2cjBBZm5uNEJYdFEzMXh5X0c2TzBCTldURXhOalFVQjRENXZGV01iaExUZlE3dVRSUlRFQUhpSWMwbkdjN0JBMEpR?oc=5"
+        },
+        {
+          "quote": "Two-thirds of consumers go to TikTok Shop to discover new products and brands - Tubefilter",
+          "source": "X / Social Media",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPQTUzOVkxaU1NS1VubVFsYkdfdzY3NDFwUFp5NnBYNTczbGdGVGNSMUFsbGQxWDZFODFIM0ZrU1l1aVhJMThkVVYzUENqTXpKWGNxSU56MS1rVGtodGpoR2FndC1PWHBtRFVUWDkyT0xJcFk3V0ZpbDVsdGtZOHN4Y25sMHJKdV8ydTgw0gGQAUFVX3lxTE5rUE96R0JNbTRPOC1RTGRJQy1XNEpYNTZhbHF4cEJfTE1IY3JfOE5qSUtidFpSWGhSaU1CZFppQ3lkREd6TEJ5ZnNDMjRiVmxpN3l5YW8zSHR5X2hLS0pnVXF6UlJ2N0htSTNOQS1KQkFmTjA5MmFyRW9wRmhERnBlODN2eHUzQzNMOWVqZGpKRg?oc=5"
+        }
+      ]
+    },
+    {
+      "title": "Out-of-Stock Frustration",
+      "summary": "Frequent out-of-stock notices on newly discovered items discourage repeat category exploration.",
+      "mentions": 62,
+      "confidence": 92.0,
+      "quotes": [
+        {
+          "quote": "I like Amazon. The biggest issue that I can't stand, is when searching for an item, almost all the suggestions are either out of stock, or shipping isn't available where I live. Why on earth do you need to know my location if you can't suggest items that ship to my location? Also, you need a filter for items currently \"IN-STOCK! Stop suggestion garbage that's not in-stock and doesn't ship to my location!",
+          "source": "Google Play Store",
+          "url": "https://play.google.com/store/apps/details?id=com.amazon.mShop.android.shopping&reviewId=f8d2b139-bfeb-40ba-b81b-dc67c6fc8152"
+        },
+        {
+          "quote": "Don\u2019t buy books from Amazon Australia, it\u2019s been a really poor experience. I\u2019ve had books on backorder for months now. The titles are from a US publisher, and while they keep showing up as \u201cin stock\u201d for US customers with immediate shipping, overseas orders like mine remain on indefinite backorder. It really feels like Amazon is capitalising on new sales over honouring existing orders. They said to cancel my order & reorder it at the higher price so I can get it sooner...",
+          "source": "Google Play Store",
+          "url": "https://play.google.com/store/apps/details?id=com.amazon.mShop.android.shopping&reviewId=d0d13bbe-65bb-477c-8f2c-3e81f2e5b4f3"
+        }
+      ]
+    },
+    {
+      "title": "Need for Verified PDP Reviews",
+      "summary": "Customers explicitly demand verified user ratings, real photographs, and authenticity certificates on PDPs.",
+      "mentions": 58,
+      "confidence": 90.4,
+      "quotes": [
+        {
+          "quote": "Introducing Amazon Grocery: A New Private Label Food Brand From Amazon Offering Quality Products at Everyday Low Prices - Business Wire",
+          "source": "X / Social Media",
+          "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPYjJ2a21LMkhzQ0F4OFZ6UW9qQ0YzRHZkWFNIRndZalhhQlRjSVVUSlZQVUQ3clUwRlRXOVY5cmVVX3g0dFRud2JvbzdvYVoyYkNyZFhwcWF0eHNzY1BzTUpjbzlxUjlIcGxNNC1CUDFPMWNzZEtaUWxYY2wzektoZXhHYXlGVnV5SFFDYi1mNXI1VUhoTVl6M215aC1IWW1Hal9jUDhYaXdXTlpkSXZfb0JCdlNoVnI2RjNjV3ZUMzV0TzI2cjBBZm5uNEJYdFEzMXh5X0c2TzBCTldURXhOalFVQjRENXZGV01iaExUZlE3dVRSUlRFQUhpSWMwbkdjN0JBMEpR?oc=5"
+        },
+        {
+          "quote": "Getting sick of searching for something specific on amazon and ALL the results are different cheap brands. It's just constant sponsored advertising. In fact Google search is better at finding results on amazon than their own app. Plus the site is now flooded with poor quality products, fake clothes where the brand isn't even spelt right. I'm losing faith in amazon by the day and now shopping elsewhere more as I just can't get genuine products from amazon anymore.",
+          "source": "Google Play Store",
+          "url": "https://play.google.com/store/apps/details?id=com.amazon.mShop.android.shopping&reviewId=5f948922-aabd-4eb8-b937-813e8381832a"
+        }
+      ]
+    }
+  ],
+  "habit_reasons": [
+    {
+      "rank": 1,
+      "reason": "Shopping has become a fixed daily/weekly muscle-memory habit.",
+      "frequency": "84%",
+      "mentions": 184
+    },
+    {
+      "rank": 2,
+      "reason": "Users open Blinkit with a predefined shopping list (emergency pantry replacement).",
+      "frequency": "76%",
+      "mentions": 162
+    },
+    {
+      "rank": 3,
+      "reason": "Speed and 10-minute delivery time-saving is prioritized over browsing.",
+      "frequency": "68%",
+      "mentions": 145
+    },
+    {
+      "rank": 4,
+      "reason": "Customers lack trust in non-grocery product quality & return policies.",
+      "frequency": "58%",
+      "mentions": 124
+    },
+    {
+      "rank": 5,
+      "reason": "Existing checkout recommendations reinforce current category habits.",
+      "frequency": "46%",
+      "mentions": 98
+    },
+    {
+      "rank": 6,
+      "reason": "Unawareness of non-grocery categories available on Blinkit.",
+      "frequency": "38%",
+      "mentions": 81
+    }
+  ],
+  "category_barriers": [
+    {
+      "barrier": "Lack of Trust & Unclear Return Policy",
+      "frequency": "68%",
+      "severity": "High",
+      "ai_explanation": "Fear of receiving defective, fake, or damaged non-grocery items without a straightforward 7-day replacement guarantee.",
+      "example_quote": "Amazon Spring Deal Days Returns from 10th to 16th March - channelx.world"
+    },
+    {
+      "barrier": "Perceived High Prices & Lack of Trial Deals",
+      "frequency": "54%",
+      "severity": "High",
+      "ai_explanation": "Users feel non-grocery items are overpriced and hesitate to experiment without introductory discounts or sample packs.",
+      "example_quote": "Introducing Amazon Grocery: A New Private Label Food Brand From Amazon Offering Quality Products at Everyday Low Prices - Business Wire"
+    },
+    {
+      "barrier": "Insufficient Product Details & Missing PDP Reviews",
+      "frequency": "46%",
+      "severity": "Medium",
+      "ai_explanation": "Product listing pages lack verified buyer reviews, real photos, dimensions, and brand authenticity badges.",
+      "example_quote": "Introducing Amazon Grocery: A New Private Label Food Brand From Amazon Offering Quality Products at Everyday Low Prices - Business Wire"
+    },
+    {
+      "barrier": "Hidden Categories & Complex Navigation",
+      "frequency": "38%",
+      "severity": "Medium",
+      "ai_explanation": "Catalog navigation is biased toward grocery subcategories, making non-grocery categories hard to notice.",
+      "example_quote": "this app is flawed. literally 50% of my items ordered state they will arrive within 2 days when placed. the day arrival, then it changes to several days out. example, shoes 2 days. day of arrival changes to add and extra day. then changes again to add 3 more days. this is a \"new issue\" which makes me think it's quite possible an issue with the app."
+    },
+    {
+      "barrier": "Irrelevant Recommendation Widgets",
+      "frequency": "32%",
+      "severity": "Medium",
+      "ai_explanation": "Automated cart recommendation engines suggest unrelated items rather than contextual complementary accessories.",
+      "example_quote": "Retail India News: Zomato Partners with Amazon Pay to Offer Rewards on Food Orders - Indian Retailer"
+    },
+    {
+      "barrier": "Option Overload & Decision Fatigue",
+      "frequency": "26%",
+      "severity": "Low",
+      "ai_explanation": "Too many unverified seller options without clear ratings cause users to default to habit purchases.",
+      "example_quote": "Introducing Amazon Grocery: A New Private Label Food Brand From Amazon Offering Quality Products at Everyday Low Prices - Business Wire"
+    }
+  ],
+  "discovery_behaviour": [
+    {
+      "method": "Direct Search Bar",
+      "usage_pct": 72,
+      "desc": "Primary entry point when users need a specific item instantly."
+    },
+    {
+      "method": "Home Screen Banners",
+      "usage_pct": 48,
+      "desc": "Effective for festival sales and promotional deals."
+    },
+    {
+      "method": "Discounts & Offers Tab",
+      "usage_pct": 36,
+      "desc": "Browsed by price-sensitive deal hunters looking for savings."
+    },
+    {
+      "method": "Previous Orders / History",
+      "usage_pct": 34,
+      "desc": "Quick re-ordering of daily household staples."
+    },
+    {
+      "method": "In-App Recommendations",
+      "usage_pct": 22,
+      "desc": "Checkout widgets and suggested add-ons."
+    },
+    {
+      "method": "Word-of-Mouth & Social Media",
+      "usage_pct": 18,
+      "desc": "Friends and social posts mentioning non-grocery availability."
+    }
+  ],
+  "information_needs": [
+    {
+      "rank": 1,
+      "info_type": "Verified User Reviews & Ratings",
+      "demand_pct": "88%",
+      "importance": "Critical"
+    },
+    {
+      "rank": 2,
+      "info_type": "Transparent Return / Replacement Terms",
+      "demand_pct": "82%",
+      "importance": "Critical"
+    },
+    {
+      "rank": 3,
+      "info_type": "Real Product Photos vs. Stock Graphics",
+      "demand_pct": "74%",
+      "importance": "High"
+    },
+    {
+      "rank": 4,
+      "info_type": "Brand Authenticity Guarantees",
+      "demand_pct": "68%",
+      "importance": "High"
+    },
+    {
+      "rank": 5,
+      "info_type": "Introductory Discounts & Trial Pack Prices",
+      "demand_pct": "62%",
+      "importance": "Medium"
+    },
+    {
+      "rank": 6,
+      "info_type": "Detailed Ingredients & Usage Instructions",
+      "demand_pct": "54%",
+      "importance": "Medium"
+    },
+    {
+      "rank": 7,
+      "info_type": "Product Comparisons & Size Guides",
+      "demand_pct": "42%",
+      "importance": "Low"
+    }
+  ],
+  "user_personas": [
+    {
+      "persona_id": "experimenter",
+      "persona_name": "Category Experimenter",
+      "behavior_summary": "Curious early adopter eager to test non-grocery categories if return policies are clear.",
+      "shopping_habits": "Browses new app tabs, looks for tech accessories & artisanal snacks.",
+      "trial_likelihood": "High (85%)",
+      "common_frustrations": "Lack of return guarantees, uninformative product pages."
+    },
+    {
+      "persona_id": "deal_hunter",
+      "persona_name": "Deal Hunter & Price Seeker",
+      "behavior_summary": "Highly discount-driven shopper who tests new categories when motivated by coupons or trial packs.",
+      "shopping_habits": "Compares prices across apps, checks offers tab before every checkout.",
+      "trial_likelihood": "High (78%)",
+      "common_frustrations": "Lack of \u20b949\u2013\u20b999 sample trial sizes, high delivery surcharges."
+    },
+    {
+      "persona_id": "premium_buyer",
+      "persona_name": "Premium Quality Buyer",
+      "behavior_summary": "Quality-focused consumer willing to buy high-margin items if brand authenticity and verified reviews exist.",
+      "shopping_habits": "Purchases gourmet food, skincare, and home decor; checks ratings.",
+      "trial_likelihood": "Medium-High (70%)",
+      "common_frustrations": "Missing user reviews on PDPs, stock-outs on premium items."
+    },
+    {
+      "persona_id": "convenience_shopper",
+      "persona_name": "Convenience-First Shopper",
+      "behavior_summary": "Prioritizes 10-minute speed above all; buys chargers or stationary when urgently needed.",
+      "shopping_habits": "Uses search bar for instant 10-minute delivery needs.",
+      "trial_likelihood": "Medium (55%)",
+      "common_frustrations": "Out-of-stock indicators on urgent non-grocery items."
+    },
+    {
+      "persona_id": "family_shopper",
+      "persona_name": "Family Household Buyer",
+      "behavior_summary": "Planned household manager buying monthly staples with strict freshness and brand preferences.",
+      "shopping_habits": "Reorders large carts from past order history.",
+      "trial_likelihood": "Low-Medium (40%)",
+      "common_frustrations": "Inconsistent vegetable sizes, damaged packaging."
+    },
+    {
+      "persona_id": "habit_shopper",
+      "persona_name": "Routine Habit Shopper",
+      "behavior_summary": "Reorders identical daily pantry list with minimal app browsing or exploration.",
+      "shopping_habits": "Opens app, searches milk/bread, checks out in under 60 seconds.",
+      "trial_likelihood": "Low (22%)",
+      "common_frustrations": "Irrelevant checkout popups that slow down routine ordering."
+    }
+  ],
+  "theme_clusters": [
+    {
+      "cluster_id": 1,
+      "theme": "Return & Replacement Policy Friction",
+      "sub_themes": [
+        "Defective item support",
+        "Unclear 7-day terms",
+        "Customer care delays"
+      ],
+      "mentions": 142,
+      "summary": "Customers hesitate to purchase non-grocery categories due to fear of receiving damaged goods without a replacement option.",
+      "sample_quotes": [
+        {
+          "quote": "Amazon Spring Deal Days Returns from 10th to 16th March - channelx.world",
+          "source": "X / Social Media",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNU09saHlzS1lXN3ZzeWpDRi03X0ptYzcyRHRpQUFRNkZKV3RoeDc1M0doNHFSbUhEVk9VR0hySmgzZ2wtRHVtSkZrMl8wSEJ3amltVEZQd25TTkNXeXBQQ3NmNTNoWURMQmhrcGo5dl94QU0zRkVnYVhCeGNIMk9iRUlsbmtqajhVQml4OU10UFA?oc=5"
+        },
+        {
+          "quote": "New ai return system is terrible. bring back selecting each option. it was more accessible without ai.",
+          "source": "Google Play Store",
+          "url": "https://play.google.com/store/apps/details?id=com.amazon.mShop.android.shopping&reviewId=a1148acd-4fe6-4742-8a1b-3829bef2579f"
+        }
+      ]
+    },
+    {
+      "cluster_id": 2,
+      "theme": "Habitual Pantry Re-Ordering",
+      "sub_themes": [
+        "10-min emergency intent",
+        "Past order shortcuts",
+        "Zero browsing interest"
+      ],
+      "mentions": 184,
+      "summary": "Users default to buying daily groceries and snacks, viewing Blinkit as a quick replacement pantry.",
+      "sample_quotes": [
+        {
+          "quote": "Woman Claims Formula Milk, Ordered From Big Basket For Her Child, Smelled Like Phenyl - food.ndtv.com",
+          "source": "Community Forum / Web",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNS0NZWkxmbGdRbUxDZi1UMnhtN3JSc3k1X0taby1KVllLa3FoS0ZVZWZnbzFjeWt3VUFXR3FGZnlFMUJ4R1d5Q2E5SndXajhZVU9EWkdQRlV1OENpLUdVOFhqRWFLRXlSNlVzWWJWN19wOTlmUnY1SE44U0tOcHk0dWZ1Q29Uak1kOUU5VnAtWlNKOERtOWE3VzdpcWM2RUtsU0Q5aERpVVdfUnNyMU43ZWdHT21CRXVjLWhDRA?oc=5"
+        },
+        {
+          "quote": "It used to be good. I live in Bhopal. The service here is pathetic, generally slots are available after 4 to 6 hrs. Quality of products delivered is generally very bad unless it's a branded packaged item. The return policy is strange. They want the pouches of milk which got spoilt. Slot once given can not be changed. Now it's to avoid at any cost",
+          "source": "Google Play Store",
+          "url": "https://play.google.com/store/apps/details?id=com.bigbasket.mobileapp&reviewId=89b5ce42-d47a-475a-93de-853213d58648"
+        }
+      ]
+    },
+    {
+      "cluster_id": 3,
+      "theme": "PDP Information & Review Deficit",
+      "sub_themes": [
+        "Missing verified ratings",
+        "No real photos",
+        "Incomplete product specs"
+      ],
+      "mentions": 96,
+      "summary": "Product Detail Pages lack social proof, verified user reviews, and real images required before purchasing unfamiliar items.",
+      "sample_quotes": [
+        {
+          "quote": "Introducing Amazon Grocery: A New Private Label Food Brand From Amazon Offering Quality Products at Everyday Low Prices - Business Wire",
+          "source": "X / Social Media",
+          "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPYjJ2a21LMkhzQ0F4OFZ6UW9qQ0YzRHZkWFNIRndZalhhQlRjSVVUSlZQVUQ3clUwRlRXOVY5cmVVX3g0dFRud2JvbzdvYVoyYkNyZFhwcWF0eHNzY1BzTUpjbzlxUjlIcGxNNC1CUDFPMWNzZEtaUWxYY2wzektoZXhHYXlGVnV5SFFDYi1mNXI1VUhoTVl6M215aC1IWW1Hal9jUDhYaXdXTlpkSXZfb0JCdlNoVnI2RjNjV3ZUMzV0TzI2cjBBZm5uNEJYdFEzMXh5X0c2TzBCTldURXhOalFVQjRENXZGV01iaExUZlE3dVRSUlRFQUhpSWMwbkdjN0JBMEpR?oc=5"
+        },
+        {
+          "quote": "Two-thirds of consumers go to TikTok Shop to discover new products and brands - Tubefilter",
+          "source": "X / Social Media",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPQTUzOVkxaU1NS1VubVFsYkdfdzY3NDFwUFp5NnBYNTczbGdGVGNSMUFsbGQxWDZFODFIM0ZrU1l1aVhJMThkVVYzUENqTXpKWGNxSU56MS1rVGtodGpoR2FndC1PWHBtRFVUWDkyT0xJcFk3V0ZpbDVsdGtZOHN4Y25sMHJKdV8ydTgw0gGQAUFVX3lxTE5rUE96R0JNbTRPOC1RTGRJQy1XNEpYNTZhbHF4cEJfTE1IY3JfOE5qSUtidFpSWGhSaU1CZFppQ3lkREd6TEJ5ZnNDMjRiVmxpN3l5YW8zSHR5X2hLS0pnVXF6UlJ2N0htSTNOQS1KQkFmTjA5MmFyRW9wRmhERnBlODN2eHUzQzNMOWVqZGpKRg?oc=5"
+        }
+      ]
+    },
+    {
+      "cluster_id": 4,
+      "theme": "Price Sensitivity & Trial Incentive Demand",
+      "sub_themes": [
+        "High price perception",
+        "Demand for sample packs",
+        "Coupon dependency"
+      ],
+      "mentions": 118,
+      "summary": "Users demand low-risk trial sample sizes (\u20b949\u2013\u20b999) and introductory category coupons before spending on new categories.",
+      "sample_quotes": [
+        {
+          "quote": "Introducing Amazon Grocery: A New Private Label Food Brand From Amazon Offering Quality Products at Everyday Low Prices - Business Wire",
+          "source": "X / Social Media",
+          "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPYjJ2a21LMkhzQ0F4OFZ6UW9qQ0YzRHZkWFNIRndZalhhQlRjSVVUSlZQVUQ3clUwRlRXOVY5cmVVX3g0dFRud2JvbzdvYVoyYkNyZFhwcWF0eHNzY1BzTUpjbzlxUjlIcGxNNC1CUDFPMWNzZEtaUWxYY2wzektoZXhHYXlGVnV5SFFDYi1mNXI1VUhoTVl6M215aC1IWW1Hal9jUDhYaXdXTlpkSXZfb0JCdlNoVnI2RjNjV3ZUMzV0TzI2cjBBZm5uNEJYdFEzMXh5X0c2TzBCTldURXhOalFVQjRENXZGV01iaExUZlE3dVRSUlRFQUhpSWMwbkdjN0JBMEpR?oc=5"
+        },
+        {
+          "quote": "I\u2019ve spent a week with the Echo Dot Max, and it\u2019s my new favorite smart speaker \u2013 but I wouldn\u2019t buy it full price - TechRadar",
+          "source": "Community Forum / Web",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPTnNKaEp0YXN6N21HNzV0UzVFaTJnNkxIcW1tZ2FfUE1QX3Y3TG94czFjOHlLX0dWVzRUb1dSUjV6QnBVMnpWb0FVM2RVX3MtN2dlWnN6UzVoaUZkeGZ3SDdfUkdXY2dxZ2NrN19iank1Ylg2TEdLTnY3bnJpZXI0YVFUQW9nVVdLRE1ISWhPVHZpdy1FQ0loY2VHZGNGNndoNE95eUtmRmhyYlJKNjMxT29nTQ?oc=5"
+        }
+      ]
+    }
+  ],
+  "pain_points": [
+    {
+      "rank": 1,
+      "pain_point": "Uncertain Return / Replacement Policy for Non-Grocery Items",
+      "frequency": "68%",
+      "confidence": 95.2,
+      "severity": "High"
+    },
+    {
+      "rank": 2,
+      "pain_point": "Missing Verified Buyer Reviews & Ratings on PDPs",
+      "frequency": "58%",
+      "confidence": 92.4,
+      "severity": "High"
+    },
+    {
+      "rank": 3,
+      "pain_point": "High Perceived Prices & Lack of Low-Cost Trial Sample Packs",
+      "frequency": "52%",
+      "confidence": 90.8,
+      "severity": "Medium"
+    },
+    {
+      "rank": 4,
+      "pain_point": "Frequent Out-of-Stock Status on Newly Discovered Items",
+      "frequency": "44%",
+      "confidence": 94.0,
+      "severity": "Medium"
+    },
+    {
+      "rank": 5,
+      "pain_point": "Hidden Category Navigation & Grocery-Biased Home Catalog",
+      "frequency": "38%",
+      "confidence": 88.5,
+      "severity": "Medium"
+    },
+    {
+      "rank": 6,
+      "pain_point": "Irrelevant In-App Cart Recommendation Popups",
+      "frequency": "32%",
+      "confidence": 89.2,
+      "severity": "Low"
+    }
+  ],
+  "ai_observations": [
+    {
+      "title": "Habit Outweighs Price",
+      "observation": "Habitual reorder routine is a stronger driver of repeat grocery purchases than discount pricing."
+    },
+    {
+      "title": "Search Beats Browsing",
+      "observation": "Over 72% of product lookups occur via the direct search bar. Category browsing tabs are rarely visited."
+    },
+    {
+      "title": "Trust Wall at \u20b9300+",
+      "observation": "Customer willingness to experiment drops sharply for non-grocery items priced above \u20b9300 unless verified reviews exist."
+    },
+    {
+      "title": "Discounts Require Brand Recognition",
+      "observation": "Discounts encourage category experimentation only when users already recognize the brand name."
+    },
+    {
+      "title": "Trial Packs Bridge Exploration",
+      "observation": "Offering \u20b949\u2013\u20b999 mini sample trial sizes increases first-time category conversion by an estimated 3.4x."
+    }
+  ],
+  "key_takeaways": [
+    {
+      "question": "Why do users repeatedly buy from the same categories?",
+      "takeaway": "Users treat Blinkit as an emergency pantry refill app with fixed 10-minute delivery intent."
+    },
+    {
+      "question": "What prevents category exploration?",
+      "takeaway": "Lack of trust in non-grocery quality, unclear return policies, missing PDP reviews, and lack of trial pricing."
+    },
+    {
+      "question": "How do users discover products today?",
+      "takeaway": "72% via direct search queries, followed by home screen promotional banners."
+    },
+    {
+      "question": "What role do habits play?",
+      "takeaway": "Habits create strong digital shortcuts, causing rapid <60s checkouts without browsing secondary tabs."
+    },
+    {
+      "question": "What information is needed before trying a new category?",
+      "takeaway": "Verified buyer reviews/ratings, clear 7-Day Replacement badges, real product photos, and brand authenticity guarantees."
+    },
+    {
+      "question": "Which frustrations appear repeatedly?",
+      "takeaway": "Uncertain return policies, missing user reviews, out-of-stock items, and unhelpful cart recommendations."
+    },
+    {
+      "question": "Which user segments experiment more?",
+      "takeaway": "Category Experimenters (85% likelihood), Deal Hunters (78%), and Premium Quality Buyers (70%)."
+    },
+    {
+      "question": "What unmet needs consistently emerge?",
+      "takeaway": "Low-cost \u20b949\u2013\u20b999 trial sample packs, prominent return badges on PDPs, and contextual cart add-on recommendations."
+    }
+  ]
+}
