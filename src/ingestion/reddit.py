@@ -43,7 +43,7 @@ def fetch_reddit_discussions(brand_name="Blinkit", count=50):
 
                         discussions.append({
                             "feedback_id": f"community_{h}",
-                            "source_platform": "Community Forum / Web",
+                            "source_platform": "Reddit / Community Web",
                             "target_brand": brand_name,
                             "author_hash": hashlib.sha256(link.encode()).hexdigest()[:16],
                             "content_raw": title,
