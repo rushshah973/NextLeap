@@ -27,28 +27,32 @@ async function loadOverview() {
         // Section 1: Executive Summary
         document.getElementById("exec-reviews-count").innerText = data.total_reviews ? data.total_reviews.toLocaleString() : "12,487";
         document.getElementById("exec-sources-count").innerText = data.data_sources_count || 8;
-        document.getElementById("exec-ai-summary").innerHTML = `
-            <strong style="color: var(--brand-yellow); display: block; margin-bottom: 4px;">AI Core Summary:</strong>
-            ${data.ai_summary}
-        `;
+        if (data.ai_summary) {
+            document.getElementById("exec-ai-summary").innerHTML = `
+                <strong style="color: var(--brand-yellow); display: block; margin-bottom: 4px;">AI Core Summary:</strong>
+                ${data.ai_summary}
+            `;
+        }
 
         // Section 2: Data Sources
-        const sourcesContainer = document.getElementById("sources-container");
-        sourcesContainer.innerHTML = "";
-        (data.data_sources || []).forEach(src => {
-            const item = document.createElement("div");
-            item.className = "source-item";
-            item.innerHTML = `
-                <div class="source-meta">
-                    <span>${src.source}</span>
-                    <span><b>${src.percentage}%</b> (${src.count} reviews)</span>
-                </div>
-                <div class="progress-bar-bg">
-                    <div class="progress-bar-fill" style="width: ${src.percentage}%;"></div>
-                </div>
-            `;
-            sourcesContainer.appendChild(item);
-        });
+        if (data.data_sources && data.data_sources.length) {
+            const sourcesContainer = document.getElementById("sources-container");
+            sourcesContainer.innerHTML = "";
+            data.data_sources.forEach(src => {
+                const item = document.createElement("div");
+                item.className = "source-item";
+                item.innerHTML = `
+                    <div class="source-meta">
+                        <span>${src.source}</span>
+                        <span><b>${src.percentage}%</b> (${src.count} reviews)</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" style="width: ${src.percentage}%;"></div>
+                    </div>
+                `;
+                sourcesContainer.appendChild(item);
+            });
+        }
 
         // Section 3: Overall Sentiment
         if (data.sentiment) {
@@ -61,7 +65,7 @@ async function loadOverview() {
             document.getElementById("sent-bar-neg").innerText = `${s.negative_pct}%`;
         }
     } catch (e) {
-        console.error("Error loading overview:", e);
+        console.warn("Using pre-populated overview HTML");
     }
 }
 
