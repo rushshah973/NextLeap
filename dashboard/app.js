@@ -239,9 +239,12 @@ async function loadPersonas() {
 
 // 8. Voice of the Customer (Section 10)
 async function loadVoiceOfCustomer() {
-    const quotes = await getApiOrStatic("/api/voice-of-customer?limit=90", "voice_of_customer");
+    const quotes = await getApiOrStatic("/api/voice-of-customer?limit=100", "voice_of_customer");
     if (quotes && quotes.length) {
         allQuotesData = quotes;
+        renderQuotes(allQuotesData);
+    } else if (EMBEDDED_DATASET && EMBEDDED_DATASET.voice_of_customer) {
+        allQuotesData = EMBEDDED_DATASET.voice_of_customer;
         renderQuotes(allQuotesData);
     }
 }
@@ -277,14 +280,20 @@ function renderQuotes(quotes) {
 }
 
 function applyFilters() {
-    const platform = document.getElementById("filter-platform").value;
-    const category = document.getElementById("filter-category").value;
-    const search = document.getElementById("filter-search").value.toLowerCase().trim();
+    if (!allQuotesData || !allQuotesData.length) {
+        allQuotesData = (EMBEDDED_DATASET && EMBEDDED_DATASET.voice_of_customer) ? EMBEDDED_DATASET.voice_of_customer : [];
+    }
+
+    const platform = document.getElementById("filter-platform") ? document.getElementById("filter-platform").value : "All";
+    const category = document.getElementById("filter-category") ? document.getElementById("filter-category").value : "All";
+    const search = document.getElementById("filter-search") ? document.getElementById("filter-search").value.toLowerCase().trim() : "";
 
     let filtered = allQuotesData.filter(q => {
-        const matchPlatform = (platform === "All" || q.source_platform === platform);
-        const matchCategory = (category === "All" || q.product_category === category);
-        const matchSearch = (!search || q.content_clean.toLowerCase().includes(search));
+        const p = q.source_platform || "";
+        const c = q.product_category || "";
+        const matchPlatform = (platform === "All" || p === platform || p.includes(platform) || platform.includes(p));
+        const matchCategory = (category === "All" || c === category || c.includes(category) || category.includes(c));
+        const matchSearch = (!search || (q.content_clean && q.content_clean.toLowerCase().includes(search)));
         return matchPlatform && matchCategory && matchSearch;
     });
     renderQuotes(filtered);
