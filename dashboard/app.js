@@ -193,79 +193,69 @@ async function loadDiscoveryBehaviour() {
 
 // 6. Information Needed Before Trying New Category (Section 8)
 async function loadInformationNeeds() {
-    try {
-        const res = await fetch("/api/information-needs");
-        if (!res.ok) return;
-        const needs = await res.json();
-        const container = document.getElementById("info-needs-container");
-        container.innerHTML = "";
+    const needs = await getApiOrStatic("/api/information-needs", "information_needs");
+    if (!needs || !needs.length) return;
+    const container = document.getElementById("info-needs-container");
+    if (!container) return;
+    container.innerHTML = "";
 
-        needs.forEach(n => {
-            const item = document.createElement("div");
-            item.className = "ranked-item";
+    needs.forEach(n => {
+        const item = document.createElement("div");
+        item.className = "ranked-item";
 
-            const impBadge = n.importance === "Critical" ? "badge-danger" : (n.importance === "High" ? "badge-warning" : "badge-info");
+        const impBadge = n.importance === "Critical" ? "badge-danger" : (n.importance === "High" ? "badge-warning" : "badge-info");
 
-            item.innerHTML = `
-                <div class="ranked-header">
-                    <span><span class="rank-num">#${n.rank}</span> ${n.info_type}</span>
-                    <span class="badge ${impBadge}">${n.importance} (${n.demand_pct})</span>
-                </div>
-            `;
-            container.appendChild(item);
-        });
-    } catch (e) {
-        console.error("Error loading information needs:", e);
-    }
+        item.innerHTML = `
+            <div class="ranked-header">
+                <span><span class="rank-num">#${n.rank}</span> ${n.info_type}</span>
+                <span class="badge ${impBadge}">${n.importance} (${n.demand_pct})</span>
+            </div>
+        `;
+        container.appendChild(item);
+    });
 }
 
 // 7. User Personas (Section 9)
 async function loadPersonas() {
-    try {
-        const res = await fetch("/api/user-personas");
-        if (!res.ok) return;
-        const personas = await res.json();
-        const container = document.getElementById("personas-container");
-        container.innerHTML = "";
+    const personas = await getApiOrStatic("/api/user-personas", "user_personas");
+    if (!personas || !personas.length) return;
+    const container = document.getElementById("personas-container");
+    if (!container) return;
+    container.innerHTML = "";
 
-        personas.forEach(p => {
-            const card = document.createElement("div");
-            card.className = "persona-card";
+    personas.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "persona-card";
 
-            const isHigh = p.trial_likelihood.includes("High");
-            const badgeClass = isHigh ? "badge-success" : "badge-neutral";
+        const isHigh = p.trial_likelihood.includes("High");
+        const badgeClass = isHigh ? "badge-success" : "badge-neutral";
 
-            card.innerHTML = `
-                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                    <span class="persona-name">${p.persona_name}</span>
-                    <span class="badge ${badgeClass}">Trial: ${p.trial_likelihood}</span>
-                </div>
-                <div style="font-size: 12.5px; color: var(--text-muted);">${p.behavior_summary}</div>
-                <div style="font-size: 12px;"><b>Shopping Habits:</b> ${p.shopping_habits}</div>
-                <div style="font-size: 12px; color: var(--accent-rose);"><b>Frustrations:</b> ${p.common_frustrations}</div>
-            `;
-            container.appendChild(card);
-        });
-    } catch (e) {
-        console.error("Error loading personas:", e);
-    }
+        card.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <span class="persona-name">${p.persona_name}</span>
+                <span class="badge ${badgeClass}">Trial: ${p.trial_likelihood}</span>
+            </div>
+            <div style="font-size: 12.5px; color: var(--text-muted);">${p.behavior_summary}</div>
+            <div style="font-size: 12px;"><b>Shopping Habits:</b> ${p.shopping_habits}</div>
+            <div style="font-size: 12px; color: var(--accent-rose);"><b>Frustrations:</b> ${p.common_frustrations}</div>
+        `;
+        container.appendChild(card);
+    });
 }
 
 // 8. Voice of the Customer (Section 10)
 async function loadVoiceOfCustomer() {
-    try {
-        const res = await fetch("/api/voice-of-customer?limit=90");
-        if (!res.ok) return;
-        allQuotesData = await res.json();
+    const quotes = await getApiOrStatic("/api/voice-of-customer?limit=90", "voice_of_customer");
+    if (quotes && quotes.length) {
+        allQuotesData = quotes;
         renderQuotes(allQuotesData);
-    } catch (e) {
-        console.error("Error loading voice of customer:", e);
     }
 }
 
 function renderQuotes(quotes) {
     const container = document.getElementById("quotes-container");
     const countBadge = document.getElementById("quote-count-badge");
+    if (!container || !countBadge) return;
     container.innerHTML = "";
 
     countBadge.innerText = `Showing ${quotes.length} Quotes`;
@@ -308,109 +298,93 @@ function applyFilters() {
 
 // 9. Theme Clustering (Section 11)
 async function loadThemeClusters() {
-    try {
-        const res = await fetch("/api/theme-clusters");
-        if (!res.ok) return;
-        const clusters = await res.json();
-        const container = document.getElementById("clusters-container");
-        container.innerHTML = "";
+    const clusters = await getApiOrStatic("/api/theme-clusters", "theme_clusters");
+    if (!clusters || !clusters.length) return;
+    const container = document.getElementById("clusters-container");
+    if (!container) return;
+    container.innerHTML = "";
 
-        clusters.forEach(c => {
-            const item = document.createElement("div");
-            item.className = "ranked-item";
+    clusters.forEach(c => {
+        const item = document.createElement("div");
+        item.className = "ranked-item";
 
-            const subsHtml = (c.sub_themes || []).map(st => `<span class="trait-tag">${st}</span>`).join(" ");
-            const sampleQuote = c.sample_quotes && c.sample_quotes.length > 0 ? c.sample_quotes[0].quote : "";
+        const subsHtml = (c.sub_themes || []).map(st => `<span class="trait-tag">${st}</span>`).join(" ");
+        const sampleQuote = c.sample_quotes && c.sample_quotes.length > 0 ? c.sample_quotes[0].quote : "";
 
-            item.innerHTML = `
-                <div class="ranked-header">
-                    <span>${c.theme}</span>
-                    <span class="badge badge-info">${c.mentions} Mentions</span>
-                </div>
-                <div style="font-size: 12.5px; color: var(--text-muted);">${c.summary}</div>
-                <div style="display: flex; gap: 6px; flex-wrap: wrap;">${subsHtml}</div>
-                ${sampleQuote ? `<div class="quote-box">"${sampleQuote}"</div>` : ""}
-            `;
-            container.appendChild(item);
-        });
-    } catch (e) {
-        console.error("Error loading theme clusters:", e);
-    }
+        item.innerHTML = `
+            <div class="ranked-header">
+                <span>${c.theme}</span>
+                <span class="badge badge-info">${c.mentions} Mentions</span>
+            </div>
+            <div style="font-size: 12.5px; color: var(--text-muted);">${c.summary}</div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">${subsHtml}</div>
+            ${sampleQuote ? `<div class="quote-box">"${sampleQuote}"</div>` : ""}
+        `;
+        container.appendChild(item);
+    });
 }
 
 // 10. Recurring Pain Points (Section 12)
 async function loadPainPoints() {
-    try {
-        const res = await fetch("/api/pain-points");
-        if (!res.ok) return;
-        const points = await res.json();
-        const container = document.getElementById("pain-points-container");
-        container.innerHTML = "";
+    const points = await getApiOrStatic("/api/pain-points", "pain_points");
+    if (!points || !points.length) return;
+    const container = document.getElementById("pain-points-container");
+    if (!container) return;
+    container.innerHTML = "";
 
-        points.forEach(p => {
-            const item = document.createElement("div");
-            item.className = "pain-item";
+    points.forEach(p => {
+        const item = document.createElement("div");
+        item.className = "pain-item";
 
-            const sevBadge = p.severity === "High" ? "badge-danger" : (p.severity === "Medium" ? "badge-warning" : "badge-neutral");
+        const sevBadge = p.severity === "High" ? "badge-danger" : (p.severity === "Medium" ? "badge-warning" : "badge-neutral");
 
-            item.innerHTML = `
-                <div class="pain-header">
-                    <span><span class="rank-num">#${p.rank}</span> ${p.pain_point}</span>
-                    <span class="badge ${sevBadge}">${p.severity} Severity (${p.frequency})</span>
-                </div>
-                <div style="font-size: 11px; color: var(--text-dim);">AI Confidence Score: ${p.confidence}%</div>
-            `;
-            container.appendChild(item);
-        });
-    } catch (e) {
-        console.error("Error loading pain points:", e);
-    }
+        item.innerHTML = `
+            <div class="pain-header">
+                <span><span class="rank-num">#${p.rank}</span> ${p.pain_point}</span>
+                <span class="badge ${sevBadge}">${p.severity} Severity (${p.frequency})</span>
+            </div>
+            <div style="font-size: 11px; color: var(--text-dim);">AI Confidence Score: ${p.confidence}%</div>
+        `;
+        container.appendChild(item);
+    });
 }
 
 // 11. AI Strategic Observations (Section 13)
 async function loadAIInsights() {
-    try {
-        const res = await fetch("/api/ai-observations");
-        if (!res.ok) return;
-        const insights = await res.json();
-        const container = document.getElementById("ai-insights-container");
-        container.innerHTML = "";
+    const insights = await getApiOrStatic("/api/ai-observations", "ai_observations");
+    if (!insights || !insights.length) return;
+    const container = document.getElementById("ai-insights-container");
+    if (!container) return;
+    container.innerHTML = "";
 
-        insights.forEach(ins => {
-            const card = document.createElement("div");
-            card.className = "insight-card";
-            card.innerHTML = `
-                <div class="insight-title">${ins.title}</div>
-                <div style="font-size: 13px; color: var(--text-main);">${ins.observation}</div>
-            `;
-            container.appendChild(card);
-        });
-    } catch (e) {
-        console.error("Error loading AI insights:", e);
-    }
+    insights.forEach(ins => {
+        const card = document.createElement("div");
+        card.className = "insight-card";
+        card.innerHTML = `
+            <div class="insight-title">${ins.title}</div>
+            <div style="font-size: 13px; color: var(--text-main);">${ins.observation}</div>
+        `;
+        container.appendChild(card);
+    });
 }
 
 // 12. Key Takeaways (Section 14)
 async function loadKeyTakeaways() {
-    try {
-        const res = await fetch("/api/key-takeaways");
-        if (!res.ok) return;
-        const takeaways = await res.json();
-        const container = document.getElementById("takeaways-container");
-        container.innerHTML = "";
+    const takeaways = await getApiOrStatic("/api/key-takeaways", "key_takeaways");
+    if (!takeaways || !takeaways.length) return;
+    const container = document.getElementById("takeaways-container");
+    if (!container) return;
+    container.innerHTML = "";
 
-        takeaways.forEach((t, idx) => {
-            const card = document.createElement("div");
-            card.className = "takeaway-card-item";
-            card.innerHTML = `
-                <div class="takeaway-q">Q${idx + 1}. ${t.question}</div>
-                <div style="font-size: 13px; color: var(--text-main); line-height: 1.5;">${t.takeaway}</div>
-            `;
-            container.appendChild(card);
-        });
-    } catch (e) {
-        console.error("Error loading key takeaways:", e);
-    }
+    takeaways.forEach((t, idx) => {
+        const card = document.createElement("div");
+        card.className = "takeaway-card-item";
+        card.innerHTML = `
+            <div class="takeaway-q">Q${idx + 1}. ${t.question}</div>
+            <div style="font-size: 13px; color: var(--text-main); line-height: 1.5;">${t.takeaway}</div>
+        `;
+        container.appendChild(card);
+    });
 }
 
 // On-Demand Pipeline Trigger
