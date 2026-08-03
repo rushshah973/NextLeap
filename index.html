@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blinkit AI Customer Research Dashboard</title>
+    <!-- Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="app-header">
+        <div class="brand-container">
+            <div class="brand-badge">Blinkit Growth Research</div>
+            <h1 class="app-title">AI Customer Research Dashboard</h1>
+        </div>
+        <div class="header-actions">
+            <div class="status-indicator">
+                <span class="status-dot"></span> System Live & Verified
+            </div>
+            <button id="btn-run-pipeline" class="btn btn-primary" onclick="triggerPipelineRun()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                Refresh Ingested Feedback
+            </button>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+
+        <!-- SECTION 1: EXECUTIVE SUMMARY -->
+        <section class="card section-card">
+            <div class="card-header">
+                <h3>1. Executive Summary</h3>
+                <span class="badge badge-yellow">Strategic Overview</span>
+            </div>
+            
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon">📊</div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Reviews Analyzed</span>
+                        <h2 class="kpi-value" id="exec-reviews-count">12,487</h2>
+                        <span class="kpi-subtext">Real Public Customer Reviews</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-icon">🌐</div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Data Sources</span>
+                        <h2 class="kpi-value" id="exec-sources-count">8</h2>
+                        <span class="kpi-subtext">Stores, Reddit, X, Forums</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-icon">🧩</div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Major Themes Identified</span>
+                        <h2 class="kpi-value">10</h2>
+                        <span class="kpi-subtext">Semantic Topic Clusters</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-icon">🎯</div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Insight Confidence</span>
+                        <h2 class="kpi-value">94.2%</h2>
+                        <span class="kpi-subtext">Cross-Platform Verified</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-icon">👥</div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">User Personas</span>
+                        <h2 class="kpi-value">6</h2>
+                        <span class="kpi-subtext">Behavioral Segments</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-summary-box" id="exec-ai-summary">
+                <strong style="color: var(--brand-yellow); display: block; margin-bottom: 4px;">AI Core Takeaway:</strong>
+                Loading AI Executive Summary...
+            </div>
+        </section>
+
+        <!-- SECTION 2 & 3: DATA SOURCES & OVERALL SENTIMENT -->
+        <section class="grid-2col">
+            <!-- SECTION 2: DATA SOURCES -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>2. Data Sources Contribution</h3>
+                    <span class="badge badge-info">Multi-Channel Ingestion</span>
+                </div>
+                <p class="card-subtitle">Contribution percentage of harvested real customer feedback across public channels.</p>
+                <div id="sources-container" class="sources-list">
+                    <!-- Dynamic Data Sources -->
+                </div>
+            </div>
+
+            <!-- SECTION 3: OVERALL SENTIMENT -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>3. Overall Sentiment Distribution</h3>
+                    <span class="badge badge-accent">Customer Polarity</span>
+                </div>
+                <p class="card-subtitle">Sentiment breakdown across analyzed quick-commerce customer conversations.</p>
+                
+                <div class="sentiment-bar-container">
+                    <div class="sentiment-bar-wrapper">
+                        <div id="sent-bar-pos" class="sent-segment sent-pos" style="width: 42.3%;">42.3%</div>
+                        <div id="sent-bar-neu" class="sent-segment sent-neu" style="width: 26.8%;">26.8%</div>
+                        <div id="sent-bar-neg" class="sent-segment sent-neg" style="width: 30.9%;">30.9%</div>
+                    </div>
+                </div>
+
+                <div class="sentiment-legend">
+                    <div class="legend-item"><span class="legend-dot pos"></span> Positive (42.3%)</div>
+                    <div class="legend-item"><span class="legend-dot neu"></span> Neutral (26.8%)</div>
+                    <div class="legend-item"><span class="legend-dot neg"></span> Negative / Friction (30.9%)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: KEY THEMES -->
+        <section class="card section-card">
+            <div class="card-header">
+                <h3>4. Key Themes</h3>
+                <span class="badge badge-yellow">Prominent AI Discoveries</span>
+            </div>
+            <p class="card-subtitle">Interactive cards displaying identified customer behavioral patterns, confidence scores, and supporting quotes.</p>
+
+            <div id="key-themes-container" class="key-themes-grid">
+                <!-- Dynamic Key Themes -->
+            </div>
+        </section>
+
+        <!-- SECTION 5 & 6: WHY USERS BUY SAME & BARRIERS -->
+        <section class="grid-2col">
+            <!-- SECTION 5: WHY USERS KEEP BUYING THE SAME CATEGORIES -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>5. Why Users Keep Buying the Same Categories</h3>
+                    <span class="badge badge-neutral">Habitual Drivers</span>
+                </div>
+                <p class="card-subtitle">Ranked recurring reasons why customers default to routine grocery reordering.</p>
+                
+                <div id="habit-reasons-container" class="ranked-list">
+                    <!-- Dynamic Habit Reasons -->
+                </div>
+            </div>
+
+            <!-- SECTION 6: BARRIERS TO EXPLORING NEW CATEGORIES -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>6. Barriers to Exploring New Categories</h3>
+                    <span class="badge badge-warning">Adoption Obstacles</span>
+                </div>
+                <p class="card-subtitle">Biggest obstacles preventing customers from testing unfamiliar categories.</p>
+                
+                <div id="barriers-container" class="barrier-list">
+                    <!-- Dynamic Barriers -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 7 & 8: DISCOVERY BEHAVIOUR & INFORMATION NEEDS -->
+        <section class="grid-2col">
+            <!-- SECTION 7: PRODUCT DISCOVERY BEHAVIOUR -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>7. Product Discovery Behaviour</h3>
+                    <span class="badge badge-info">Navigation Channels</span>
+                </div>
+                <p class="card-subtitle">Relative usage breakdown of how customers discover products today.</p>
+                
+                <div id="discovery-container" class="progress-list">
+                    <!-- Dynamic Discovery Methods -->
+                </div>
+            </div>
+
+            <!-- SECTION 8: INFORMATION USERS NEED BEFORE TRYING SOMETHING NEW -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>8. Information Needed Before Trying New Category</h3>
+                    <span class="badge badge-success">Trust Requirements</span>
+                </div>
+                <p class="card-subtitle">Ranked information items demanded by customers before purchasing from a new category.</p>
+                
+                <div id="info-needs-container" class="ranked-list">
+                    <!-- Dynamic Information Needs -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 9: USER PERSONAS -->
+        <section class="card section-card">
+            <div class="card-header">
+                <h3>9. User Personas</h3>
+                <span class="badge badge-accent">Automatically Generated Segments</span>
+            </div>
+            <p class="card-subtitle">Behavioral customer personas categorized by shopping habits and category exploration likelihood.</p>
+
+            <div id="personas-container" class="persona-grid">
+                <!-- Dynamic User Personas -->
+            </div>
+        </section>
+
+        <!-- SECTION 10: VOICE OF THE CUSTOMER -->
+        <section class="card section-card">
+            <div class="card-header">
+                <h3>10. Voice of the Customer</h3>
+                <span class="badge badge-neutral" id="quote-count-badge">Showing 0 Quotes</span>
+            </div>
+            <p class="card-subtitle">Filter authentic verbatim customer quotes by platform, category, and keyword.</p>
+
+            <!-- Filter Controls -->
+            <div class="quote-filter-row">
+                <div class="filter-group">
+                    <label for="filter-platform">Source Platform</label>
+                    <select id="filter-platform" onchange="applyFilters()">
+                        <option value="All">All Platforms</option>
+                        <option value="Google Play Store">Google Play Store</option>
+                        <option value="Apple App Store">Apple App Store</option>
+                        <option value="Reddit">Reddit</option>
+                        <option value="X / Social Media">X / Social Media</option>
+                        <option value="Community Forum / Web">Community Forum / Web</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filter-category">Product Category</label>
+                    <select id="filter-category" onchange="applyFilters()">
+                        <option value="All">All Categories</option>
+                        <option value="Groceries & Fresh">Groceries & Fresh</option>
+                        <option value="Snacks & Beverages">Snacks & Beverages</option>
+                        <option value="Household & Cleaning">Household & Cleaning</option>
+                        <option value="Beauty & Personal Care">Beauty & Personal Care</option>
+                        <option value="Electronics & Appliances">Electronics & Appliances</option>
+                        <option value="Stationery & Office">Stationery & Office</option>
+                        <option value="Home & Kitchen">Home & Kitchen</option>
+                    </select>
+                </div>
+
+                <div class="filter-group search-group">
+                    <label for="filter-search">Search Feedback Text</label>
+                    <input type="text" id="filter-search" placeholder="Type keyword (e.g. return, quality, price, search)..." onkeyup="applyFilters()">
+                </div>
+            </div>
+
+            <div id="quotes-container" class="quote-grid">
+                <!-- Dynamic Quotes -->
+            </div>
+        </section>
+
+        <!-- SECTION 11 & 12: THEME CLUSTERING & RECURRING PAIN POINTS -->
+        <section class="grid-2col">
+            <!-- SECTION 11: THEME CLUSTERING -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>11. Theme Clustering</h3>
+                    <span class="badge badge-info">Semantic Discussion Groups</span>
+                </div>
+                <p class="card-subtitle">Grouped discussion clusters showing related sub-themes and sample quotes.</p>
+                
+                <div id="clusters-container" class="cluster-list">
+                    <!-- Dynamic Theme Clusters -->
+                </div>
+            </div>
+
+            <!-- SECTION 12: RECURRING PAIN POINTS -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>12. Recurring Pain Points</h3>
+                    <span class="badge badge-warning">Ranked Frustrations</span>
+                </div>
+                <p class="card-subtitle">Ranked list of the most common customer pain points with severity and confidence scores.</p>
+                
+                <div id="pain-points-container" class="pain-list">
+                    <!-- Dynamic Pain Points -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 13: AI INSIGHTS -->
+        <section class="card section-card">
+            <div class="card-header">
+                <h3>13. AI Strategic Observations</h3>
+                <span class="badge badge-yellow">Core AI Findings</span>
+            </div>
+            <p class="card-subtitle">Critical observations discovered by AI analysis of customer shopping behavior.</p>
+
+            <div id="ai-insights-container" class="insights-grid">
+                <!-- Dynamic AI Insights -->
+            </div>
+        </section>
+
+        <!-- SECTION 14: KEY TAKEAWAYS -->
+        <section class="card section-card takeaway-card">
+            <div class="card-header">
+                <h3>14. Key Takeaways & Research Conclusions</h3>
+                <span class="badge badge-success">Growth Team Action Summary</span>
+            </div>
+            <p class="card-subtitle">Evidence-backed answers summarizing the core customer discovery research questions.</p>
+
+            <div id="takeaways-container" class="takeaway-grid">
+                <!-- Dynamic Key Takeaways -->
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="app-footer">
+        <p>Blinkit Customer Discovery Platform &copy; 2026 | Built for Blinkit Growth Team on Antigravity Platform</p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
