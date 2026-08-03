@@ -1,0 +1,226 @@
+# Problem Statement: Build an AI-Powered Customer Discovery Engine on Antigravity
+
+## Role
+
+You are an AI Solutions Architect and Product Research Agent. Your task is to design and build an **AI-powered Customer Discovery Engine** using the **Antigravity platform**, complete with an interactive **UI dashboard** for the Blinkit Growth Team.
+
+The objective is not only to analyze customer feedback but also to create an end-to-end research system that continuously gathers, processes, organizes, and visualizes insights in a way that Product Managers can easily explore and use for decision-making.
+
+---
+
+# Business Context
+
+Blinkit's strategic objective is to increase the percentage of Monthly Active Customers who purchase products from at least one **new product category every month**.
+
+Today, many users repeatedly purchase the same categories (groceries, snacks, beverages, household essentials, etc.) and rarely explore other categories available on the platform.
+
+Before proposing product solutions, we need a scalable AI system that understands user behavior by analyzing large volumes of customer feedback from multiple public sources.
+
+---
+
+# Objective
+
+Build an AI-powered Customer Discovery Engine on **Antigravity** that:
+
+* Collects customer feedback from multiple public platforms.
+* Cleans and processes the data automatically.
+* Uses AI agents to identify themes, patterns, motivations, frustrations, and unmet needs.
+* Clusters similar discussions using semantic understanding.
+* Generates actionable product insights.
+* Displays all findings through an intuitive, interactive dashboard.
+
+The system should function as an internal Product Research platform rather than a one-time analysis.
+
+---
+
+# Technology Requirement
+
+The complete solution should be built using the **Antigravity platform**.
+
+Design the project using multiple AI agents where appropriate (e.g., data collection, processing, analysis, validation, reporting).
+
+The final deliverable should include a polished **UI dashboard** inside Antigravity that demonstrates the complete workflow and allows Product Managers to explore insights interactively.
+
+---
+
+# Data Sources
+
+Collect and analyze discussions from:
+
+* Google Play Store Reviews
+* Apple App Store Reviews
+* Reddit
+* X (Twitter)
+* YouTube Comments
+* Quora
+* Community Forums
+* Product Review Websites
+* Blog Discussions
+* Quick Commerce Discussions
+* Blinkit discussions
+* Zepto discussions
+* Instamart discussions
+* BigBasket discussions
+* Amazon Fresh discussions
+
+---
+
+# Research Questions
+
+The system should answer questions including:
+
+### Shopping Behavior
+
+* Why do users repeatedly purchase the same categories?
+* Why do users avoid exploring new categories?
+* What shopping habits emerge consistently?
+* What motivates experimentation?
+
+### Product Discovery
+
+* How do customers discover new products today?
+* Which discovery methods are trusted?
+* What influences customers to notice a new category?
+
+### Barriers
+
+* What prevents category exploration?
+* Does trust affect experimentation?
+* Is price a major concern?
+* Does decision fatigue reduce exploration?
+* Are recommendations ineffective?
+* Does the UI contribute to repetitive shopping?
+
+### Information Needs
+
+Before purchasing from a new category, what information do users require?
+
+Examples include:
+
+* Reviews
+* Ratings
+* Images
+* Brand familiarity
+* Recommendations
+* Discounts
+* Usage instructions
+* Social proof
+
+### User Segments
+
+Automatically identify customer personas such as:
+
+* Habit shoppers
+* Price-sensitive users
+* Deal seekers
+* Convenience-first shoppers
+* Family shoppers
+* Premium users
+* Heavy buyers
+* Experimenters
+
+Explain how each segment behaves differently.
+
+### Pain Points
+
+Identify recurring frustrations such as:
+
+* Poor recommendations
+* Difficult product discovery
+* Lack of trust
+* Too many options
+* Weak search
+* Hidden categories
+* Missing information
+* Poor product descriptions
+
+### Opportunities
+
+Identify recurring unmet needs and feature opportunities.
+
+Examples:
+
+* Personalized recommendations
+* Trial packs
+* AI shopping assistant
+* Personalized bundles
+* Educational content
+* Better onboarding
+* Smarter category recommendations
+
+---
+
+# AI Workflow
+
+The Antigravity workflow should include agents that:
+
+1. Collect data from all selected sources.
+2. Clean and preprocess the data.
+3. Remove duplicates and spam.
+4. Detect and translate languages where required.
+5. Perform sentiment analysis.
+6. Extract products, brands, and categories.
+7. Identify customer intent.
+8. Generate embeddings.
+9. Cluster semantically similar discussions.
+10. Identify recurring themes.
+11. Generate summaries.
+12. Extract representative customer quotes.
+13. Measure frequency of themes.
+14. Assign confidence scores.
+15. Validate findings across multiple sources.
+16. Generate actionable product opportunities.
+
+---
+
+# Dashboard Requirements
+
+Build an interactive dashboard in Antigravity that includes:
+
+* Executive Summary
+* Total Feedback Analyzed
+* Source-wise Data Distribution
+* Sentiment Overview
+* Top Emerging Themes
+* Category Exploration Barriers
+* User Personas
+* Customer Journey Insights
+* Pain Point Heatmap
+* Feature Request Tracker
+* Trend Analysis Over Time
+* Topic Clustering Visualization
+* Representative Customer Quotes
+* AI-Generated Product Opportunities
+* Confidence Score for Every Insight
+* Filters by platform, sentiment, category, user segment, and time period
+* Search functionality to explore insights
+
+The dashboard should be designed for Product Managers to quickly understand customer behavior and discover high-impact opportunities.
+
+---
+
+# Validation
+
+The AI should validate insights by:
+
+* Comparing findings across multiple platforms.
+* Ignoring isolated complaints.
+* Prioritizing themes supported by multiple independent sources.
+* Assigning confidence scores based on frequency, consistency, and cross-platform agreement.
+* Highlighting contradictory opinions separately.
+
+---
+
+# Final Deliverables
+
+The completed Antigravity project should include:
+
+1. A multi-agent AI workflow for automated customer discovery.
+2. A fully functional Antigravity UI dashboard.
+3. Structured datasets and clustered insights.
+4. User personas derived from real customer feedback.
+5. Prioritized pain points and unmet needs.
+6. Product opportunity recommendations linked to supporting evidence.
+7. A workflow that can be rerun regularly to keep insights up to date.
+
+The final system should enable Blinkit's Growth Team to move from raw customer conversations to validated, data-driven product insights that help increase cross-category purchasing and improve product discovery.
