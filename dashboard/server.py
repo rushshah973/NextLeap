@@ -10,7 +10,7 @@ import logging
 from typing import List, Dict, Any
 from fastapi import FastAPI, Query, HTTPException, BackgroundTasks
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 
@@ -281,6 +281,20 @@ def trigger_pipeline(background_tasks: BackgroundTasks, count: int = Query(30, g
     return {"status": "started", "message": f"Pipeline triggered for {len(config.ECOSYSTEM_BRANDS)} brands with count={count}."}
 
 app.mount("/static", StaticFiles(directory=str(DASHBOARD_DIR)), name="static")
+
+@app.get("/styles.css")
+def serve_css():
+    css_file = DASHBOARD_DIR / "styles.css"
+    if css_file.exists():
+        return Response(content=css_file.read_text(encoding="utf-8"), media_type="text/css")
+    raise HTTPException(status_code=404, detail="styles.css not found.")
+
+@app.get("/app.js")
+def serve_js():
+    js_file = DASHBOARD_DIR / "app.js"
+    if js_file.exists():
+        return Response(content=js_file.read_text(encoding="utf-8"), media_type="application/javascript")
+    raise HTTPException(status_code=404, detail="app.js not found.")
 
 @app.get("/", response_class=HTMLResponse)
 def serve_dashboard():
